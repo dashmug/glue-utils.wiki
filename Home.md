@@ -48,7 +48,7 @@ from glue_utils.context import ManagedGlueContext
 
 options = getResolvedOptions(sys.argv, [])
 
-with ManagedGlueContext(options=options) as glue_context:
+with ManagedGlueContext(job_options=options) as glue_context:
     dynamicframe = glue_context.create_dynamic_frame_from_options(
         connection_type="s3",
         connection_options={
